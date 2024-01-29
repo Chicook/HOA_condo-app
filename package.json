@@ -46,12 +46,12 @@
     "styled-components": "^4.2.0"
   },
   "scripts": {
-    "start": "if-env NODE_ENV=production && npm run start:prod || npm run start:dev",
-    "start:prod": "node server.js",
-    "start:dev": "concurrently \"node server.js\" \"npm run client\"",
+    "start": "node init && if-env NODE_ENV=production && npm run start:prod || npm run start:dev",
+    "start:prod": "node init && node server.js",
+    "start:dev": "node init && concurrently \"node server.js\" \"npm run client\"",
     "client": "cd client && npm run start",
     "install": "cd client && npm install",
-    "build": "cd client && npm run build",
+    "build": "node init && cd client && npm run build",
     "heroku-postbuild": "npm run build"
   },
   "engines": {
